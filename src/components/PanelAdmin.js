@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Table, Button, Form, Row, Col, Card, Badge, Image } from 'react-bootstrap';
 import BotonVolver from './BotonVolver';
+import Estadisticas from './Estadisticas';
 
 const portadaPorDefecto = 'https://placehold.co/80x110/e9e1cb/333333?text=Sin+portada';
 
@@ -63,6 +64,7 @@ const PanelAdmin = ({ usuario, libros, agregarLibro, editarLibro, eliminarLibro,
 
   const modulos = [
     { id: 'resumen', label: 'Resumen', roles: ['ADMINISTRADOR', 'BIBLIOTECARIO'] },
+    { id: 'estadisticas', label: 'Estadísticas', roles: ['ADMINISTRADOR', 'BIBLIOTECARIO'] },
     { id: 'libros', label: 'Gestión de libros', roles: ['ADMINISTRADOR', 'BIBLIOTECARIO'] },
     { id: 'verificar', label: 'Verificar usuario', roles: ['ADMINISTRADOR', 'BIBLIOTECARIO'] },
     { id: 'usuarios', label: 'Usuarios', roles: ['ADMINISTRADOR'] },
@@ -135,6 +137,9 @@ const PanelAdmin = ({ usuario, libros, agregarLibro, editarLibro, eliminarLibro,
               </Col>
             </Row>
           </>
+        )}
+        {moduloActivo === 'estadisticas' && (
+          <Estadisticas libros={libros} prestamos={prestamos} />
         )}
 
         {moduloActivo === 'libros' && (
